@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mahro-adventure-v12';
+const CACHE_NAME = 'mahro-adventure-v13';
 self.addEventListener('install', event => {
   self.skipWaiting();
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(['./', './index.html', './manifest.json'])));
