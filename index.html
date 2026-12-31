@@ -72,7 +72,8 @@ const curriculumSubjects=[['math','🔢 ریاضی'],['fa','📖 فارسی'],['
 let curriculumCity=0;
 function renderCurriculum(){
  const root=document.getElementById('curriculumCities'); if(!root)return;
- for(let i=0;i<25;i++){const b=document.createElement('button');b.className='tile';b.innerHTML='<span>🏙️</span>شهر '+(i+1);b.onclick=()=>showCurriculumCity(i);root.appendChild(b);}
+ root.innerHTML='';const unlocked=Math.max(1,Number(localStorage.getItem('shahrCity')||0)+1);
+ for(let i=0;i<25;i++){const b=document.createElement('button');b.className='tile';b.disabled=i>=unlocked;b.style.opacity=i>=unlocked?'.4':'1';b.innerHTML='<span>'+(i<unlocked-1?'🏆':'🏙️')+'</span>شهر '+(i+1);b.onclick=()=>showCurriculumCity(i);root.appendChild(b);}
 }
 function showCurriculumCity(i){
  curriculumCity=i;const root=document.getElementById('curriculumLessons');root.innerHTML='<h3>شهر '+(i+1)+'؛ بخش '+(i+1)+'</h3>';
@@ -80,7 +81,8 @@ function showCurriculumCity(i){
  curriculumSubjects.forEach(([key,label])=>{const list=curriculum[key];const idx=Math.min(i,list.length-1);const b=document.createElement('button');b.className='lesson';b.textContent=label+' — '+list[idx];b.onclick=()=>launchCurriculumLesson(key,idx);grid.appendChild(b);});
 }
 function launchCurriculumLesson(key,idx){
- const bank=lessons[key]||lessons.math;const topic=curriculum[key][idx];
+ const extra={art:[['کدام یک رنگ است؟',['آبی','مربع','صدا'],0],['برای نقاشی چه چیزی به کار می‌رود؟',['مداد رنگی','قاشق','کفش'],0],['کدام شکل نقطه ندارد؟',['خط','نقطه','دایره'],0]],movement:[['برای دیدن از چه اندامی استفاده می‌کنیم؟',['چشم','زانو','آرنج'],0],['پیش از بازی چه کاری خوب است؟',['آماده‌کردن بدن','هل دادن','بی‌احتیاطی'],0],['هنگام بازی چه چیزی را رعایت می‌کنیم؟',['ایمنی','هل دادن','بی‌نظمی'],0]]};
+ const bank=lessons[key]||extra[key]||lessons.math;const topic=curriculum[key][idx];
  lessons.curriculum=[0,1,2].map(n=>{const q=bank[(idx*2+n)%bank.length];return [topic+'؛ '+q[0],q[1],q[2]];});
  startLesson('curriculum');speak('آفرین! مأموریت '+topic+' شروع شد.');
 }
