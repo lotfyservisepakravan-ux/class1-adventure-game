@@ -25,7 +25,7 @@
 <p class="hint" id="worldHint">با دکمه‌های چپ و راست حرکت کن؛ ستاره را جمع کن و به مدرسه برس.</p>
 <div class="controls"><button onclick="movePlayer(-8)">◀ چپ</button><button onclick="jumpPlayer()">⬆ پرش</button><button onclick="movePlayer(8)">راست ▶</button></div>
 </section>
-<section id="school" class="screen"><div class="bar"><button class="back" onclick="go('home')">↩ برگشت</button><h3>مدرسه یادگیری</h3></div>
+<section id="school" class="screen"><div class="panel"><h3>🗺️ شهرهای یادگیری</h3><p class="small">بخش‌های کتاب‌ها را به ترتیب در شهرها انجام بده.</p><div id="curriculumCities" class="grid"></div><div id="curriculumLessons"></div></div><div class="bar"><button class="back" onclick="go('home')">↩ برگشت</button><h3>مدرسه یادگیری</h3></div>
 <div class="grid">
 <button class="lesson" onclick="startLesson('fa')"><span class="emoji">📖</span> فارسی</button>
 <button class="lesson" onclick="startLesson('writing')"><span class="emoji">✍️</span> نگارش فارسی</button>
@@ -57,12 +57,39 @@ math:[['۲ + ۱ چند می‌شود؟',['۲','۳','۴'],1],['کدام عدد ب
 science:[['کدام یکی گیاه است؟',['درخت 🌳','توپ ⚽','کفش 👟'],0],['برای دیدن از چه استفاده می‌کنیم؟',['گوش','چشم','دست'],1],['کدام جانور پرواز می‌کند؟',['ماهی 🐟','گنجشک 🐦','گربه 🐈'],1],['گیاه برای رشد به چه چیزی نیاز دارد؟',['آب و نور','تلویزیون','اسباب‌بازی'],0],['کدام جانور در آب زندگی می‌کند؟',['ماهی 🐟','گربه 🐈','گنجشک 🐦'],0],['کدام حس برای شنیدن صداست؟',['بینایی','شنوایی','چشایی'],1]],
 quran:[['پیش از شروع کار خوب چه می‌گوییم؟',['بسم‌الله','خداحافظ','شب‌بخیر'],0],['قرآن کتاب آسمانی کدام دین است؟',['اسلام','ورزش','ریاضی'],0],['هنگام شنیدن نام پیامبر چه می‌گوییم؟',['صلوات','خداحافظ','آفرین'],0],['کدام کار پسندیده است؟',['کمک به دیگران','آزار دیگران','دروغ گفتن'],0]],
 en:[['کلمه CAT یعنی چه؟',['گربه 🐱','توپ ⚽','درخت 🌳'],0],['کدام رنگ یعنی RED؟',['آبی','قرمز','سبز'],1],['عدد ONE یعنی چه؟',['یک','دو','سه'],0],['HELLO یعنی چه؟',['سلام','خداحافظ','ممنون'],0],['کدام کلمه یعنی سگ؟',['DOG','CAT','BOOK'],0],['BLUE چه رنگی است؟',['قرمز','آبی','زرد'],1]]};
-let lessonKey='',qi=0,lessonScore=0;function startLesson(k){lessonKey=k;qi=0;lessonScore=0;showQuestion();document.getElementById('quiz').scrollIntoView({behavior:'smooth',block:'nearest'})}
+let lessonKey='',qi=0,lessonScore=0;
+const curriculum = {
+math: ['شمارش و دسته‌بندی','الگوها و ترتیب','مقایسه و اندازه‌گیری','شکل‌های هندسی','عددهای ۱ تا ۵','شمارش تا ۱۰','جمع با تصویر','تفریق با تصویر','عددهای ۶ تا ۱۰','ترتیب و جایگاه','خط و مسیر','زمان و ترتیب رویدادها','اندازه‌گیری طول','جمع و تفریق','عددهای دو رقمی','ده‌تایی و یکی','الگوهای عددی','شکل‌ها','داده و دسته‌بندی','مسئله‌های تصویری','مرور شمارش','مرور جمع','مرور تفریق','مرور شکل و اندازه','جمع‌بندی ریاضی'],
+science: ['سلام، دنیای علوم','با هم نگاه کنیم','دنیای جانوران','دنیای گیاهان','زمین خانه‌ی سنگی ما','آب و زندگی','زمین خانه‌ی ما','در اطراف ما','دنیای سرد و گرم','از گذشته تا آینده','آهنربای من','از خانه تا مدرسه','مواد پیرامون ما','مرور طبیعت'],
+art: ['من و طبیعت','نقطه و خط','تکرارهای زیبا در طبیعت','دنیای رنگین ما','طبیعت زیبا','ایران زیبای من','گنج‌های سرزمین من','خلق دنیای رنگارنگ','بازی با صدا و حرکت','بازی با ابزار','رنگ و خیال','دنیای خود را بسازید','سفر به دنیای نقطه و خط','رنگین‌کمان احساسات','وسایل جادویی','دنیای من، خانه‌ی من','بازی با هم، شادی با هم'],
+movement: ['درک حرکت','وضعیت‌های بدن','راه رفتن و دویدن','بدن قوی','تعادل','دویدن و پریدن','بدن نرم','هماهنگی دست و پا','پرتاب و دریافت','کار با پاها','قلب قوی','بازی‌های گروهی'],
+quran: ['سوره توحید','سوره کوثر','سوره فلق','سوره عصر','سوره حمد','سوره ناس','سوره نصر'],
+fa: ['نگاره‌ها','آ و ب','د','م و س','او و ت','ر و ن','ای و ز','ه و ش','ی و ا','ک و و','پ و گ','ف و خ','ق و ل','ج','هـ و چ','ژ و خوا','تشدید','ص و ذ','ع و ث','ح','ض و ط','غ','ظ','روان‌خوانی'],
+writing: ['دست‌ورزی','رونویسی','نشانه‌های آ و ب','نشانه‌های د و م','نشانه‌های س و ت','نشانه‌های ر و ن','نشانه‌های ز و ی','نشانه‌های ه و ش','نشانه‌های ک و و','نشانه‌های پ و گ','نشانه‌های ف و خ','نشانه‌های ق و ل','نشانه‌های ج و چ','نشانه‌های ح و ع','نشانه‌های ص و ض','نشانه‌های ط و ظ','نشانه‌های غ و ذ','کلمه‌نویسی','جمله‌نویسی','املای تصویری'],
+en: ['Hello','My name is','Numbers 1–5','Numbers 6–10','Colors','Family','Animals','School things','Greetings','Review']
+};
+const curriculumSubjects=[['math','🔢 ریاضی'],['fa','📖 فارسی'],['writing','✍️ نگارش'],['science','🌱 علوم'],['quran','🌙 قرآن'],['art','🎨 هنر'],['movement','🤸 حرکت و بازی'],['en','🔤 انگلیسی']];
+let curriculumCity=0;
+function renderCurriculum(){
+ const root=document.getElementById('curriculumCities'); if(!root)return;
+ for(let i=0;i<25;i++){const b=document.createElement('button');b.className='tile';b.innerHTML='<span>🏙️</span>شهر '+(i+1);b.onclick=()=>showCurriculumCity(i);root.appendChild(b);}
+}
+function showCurriculumCity(i){
+ curriculumCity=i;const root=document.getElementById('curriculumLessons');root.innerHTML='<h3>شهر '+(i+1)+'؛ بخش '+(i+1)+'</h3>';
+ const grid=document.createElement('div');grid.className='grid';root.appendChild(grid);
+ curriculumSubjects.forEach(([key,label])=>{const list=curriculum[key];const idx=Math.min(i,list.length-1);const b=document.createElement('button');b.className='lesson';b.textContent=label+' — '+list[idx];b.onclick=()=>launchCurriculumLesson(key,idx);grid.appendChild(b);});
+}
+function launchCurriculumLesson(key,idx){
+ const bank=lessons[key]||lessons.math;const topic=curriculum[key][idx];
+ lessons.curriculum=[0,1,2].map(n=>{const q=bank[(idx*2+n)%bank.length];return [topic+'؛ '+q[0],q[1],q[2]];});
+ startLesson('curriculum');speak('آفرین! مأموریت '+topic+' شروع شد.');
+}
+function startLesson(k){lessonKey=k;qi=0;lessonScore=0;showQuestion();document.getElementById('quiz').scrollIntoView({behavior:'smooth',block:'nearest'})}
 function showQuestion(){let q=lessons[lessonKey][qi],box=document.getElementById('quiz');box.innerHTML='<div class="small">پرسش '+(qi+1)+' از '+lessons[lessonKey].length+'</div><div class="progress"><i style="width:'+((qi)/lessons[lessonKey].length*100)+'%"></i></div><div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><h3>'+q[0]+'</h3><button onclick="repeatQuestion()">🔊 پخش سؤال</button></div><div class="answers">'+q[1].map((a,i)=>'<button onclick="answerLesson('+i+')">'+a+'</button>').join('')+'</div><div class="feedback" id="lessonFeedback">یک پاسخ را انتخاب کن.</div>';speak('فرشته مهربان می‌پرسد: '+q[0])}
 function repeatQuestion(){if(lessonKey)speak(lessons[lessonKey][qi][0])}
 function answerLesson(i){let q=lessons[lessonKey][qi],f=document.getElementById('lessonFeedback');if(i===q[2]){f.textContent='آفرین! پاسخ درست بود ⭐';lessonScore++;addStar();speak('آفرین قهرمان! پاسخ درست بود!')}else {f.textContent='اشکالی ندارد؛ دوباره یاد می‌گیریم. پاسخ درست: '+q[1][q[2]];speak('اشکالی ندارد. جواب درست '+q[1][q[2]])}document.querySelectorAll('#quiz .answers button').forEach(b=>b.disabled=true);let box=document.getElementById('quiz');let next=document.createElement('button');next.textContent=qi===lessons[lessonKey].length-1?'پایان درس':'پرسش بعدی';next.onclick=()=>{qi++;if(qi<lessons[lessonKey].length)showQuestion();else box.innerHTML='<h3>آفرین قهرمان! 🎉</h3><p>از '+lessons[lessonKey].length+' پرسش، '+lessonScore+' پاسخ درست داشتی.</p><button onclick="go(\'school\')">بازگشت به درس‌ها</button>'};box.append(next)}
 let shapes=['🔺','🔵','🟨','🟢','🟣'],target='🔺';function newShape(){target=shapes[Math.floor(Math.random()*shapes.length)];document.getElementById('shapeTarget').textContent=target;document.getElementById('shapeFeedback').textContent='شکل همسان را انتخاب کن.'}function shapeAnswer(v){let f=document.getElementById('shapeFeedback');if(v===target){f.textContent='درست گفتی! ⭐';addStar()}else f.textContent='یک بار دیگر امتحان کن.'}
 function vehicle(v){document.getElementById('car').textContent=v;document.getElementById('car').style.left='5%';document.getElementById('raceFeedback').textContent='آماده حرکت!'}function drive(){let c=document.getElementById('car');c.style.left='82%';document.getElementById('raceFeedback').textContent='به خط پایان رسیدی! 🏁';addStar();setTimeout(()=>c.style.left='5%',1600)}
 let color='#f45b91',cv=document.getElementById('paint'),ctx=cv.getContext('2d'),down=false;['#f45b91','#ffb52e','#38b9e8','#5cc77a','#8065dc','#222222','#ffffff'].forEach(c=>{let b=document.createElement('button');b.className='dot';b.style.background=c;b.onclick=()=>color=c;document.getElementById('palette').append(b)});function point(e){let r=cv.getBoundingClientRect();return[(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height]}cv.onpointerdown=e=>{down=true;ctx.beginPath();ctx.moveTo(...point(e));cv.setPointerCapture(e.pointerId)};cv.onpointermove=e=>{if(!down)return;ctx.strokeStyle=color;ctx.lineWidth=12;ctx.lineCap='round';ctx.lineTo(...point(e));ctx.stroke()};cv.onpointerup=()=>down=false;cv.onpointercancel=()=>down=false;function clearPaint(){ctx.clearRect(0,0,cv.width,cv.height)}function savePaint(){let a=document.createElement('a');a.download='naghashi.png';a.href=cv.toDataURL('image/png');a.click()}
-if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+renderCurriculum();\nif('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script></body></html>
