@@ -5,11 +5,65 @@
 <meta name="theme-color" content="#6257e8"><link rel="manifest" href="manifest.json"><title>شهر یادگیری | ماجراجویی</title>
 <style>
 :root{--purple:#6257e8;--ink:#28234f;--bg:#f4f2ff;--gold:#ffbd38}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial}header{height:58px;background:var(--purple);color:white;display:flex;align-items:center;justify-content:space-between;padding:0 18px;font-weight:bold}main{max-width:900px;margin:auto;padding:16px}.screen{display:none}.screen.on{display:block}.hero{background:linear-gradient(115deg,#ffe6ad,#ffc9df);border-radius:24px;padding:22px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 8px 24px #5040a51c}.avatar{font-size:76px}.hero h2{margin:0 0 10px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin-top:14px}button{font:inherit;border:0;border-radius:17px;padding:15px;background:white;color:var(--ink);box-shadow:0 4px 14px #30285d16;cursor:pointer}button:active{transform:scale(.97)}.tile{min-height:105px;font-weight:bold;font-size:17px}.tile span{display:block;font-size:28px;margin-bottom:8px}.bar{display:flex;align-items:center;justify-content:space-between;margin:4px 0 14px}.back{padding:11px 17px}.world{height:340px;border-radius:24px;overflow:hidden;position:relative;background:linear-gradient(#8edcff 0 62%,#7bd078 62%);border:5px solid white;box-shadow:0 8px 25px #5147a51b}.sun{position:absolute;top:22px;left:35px;font-size:42px}.cloud{position:absolute;top:55px;right:17%;font-size:38px}.hill{position:absolute;bottom:80px;left:-10px;font-size:60px}.house{position:absolute;bottom:72px;right:8%;font-size:75px}.tree{position:absolute;bottom:72px;left:13%;font-size:65px}.ground{position:absolute;bottom:0;height:70px;background:#56b95b;width:100%;border-top:7px solid #9be36b}.player{position:absolute;z-index:2;bottom:64px;left:12%;font-size:53px;transition:left .12s, bottom .18s;filter:drop-shadow(0 5px 3px #0002)}.coin{position:absolute;z-index:1;bottom:145px;font-size:30px;animation:bob 1s infinite alternate}@keyframes bob{to{transform:translateY(-10px)}}.world-label{position:absolute;top:12px;right:14px;background:#ffffffdb;border-radius:12px;padding:8px 12px;font-weight:bold}.controls{display:flex;justify-content:center;gap:12px;margin:14px}.controls button{background:var(--purple);color:white;min-width:72px;font-size:20px}.hint{text-align:center;margin:10px}.panel{background:white;padding:20px;border-radius:20px;margin:12px 0;box-shadow:0 5px 18px #30285d12}.lesson{display:flex;align-items:center;gap:12px;text-align:right}.lesson .emoji{font-size:32px}.answers{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px}.answers button{background:#eeeaff}.feedback{font-weight:bold;text-align:center;min-height:30px;margin:12px}.progress{height:10px;border-radius:10px;background:#e6e2ff;overflow:hidden}.progress i{display:block;height:100%;background:#61c879;width:0}.artcanvas{width:100%;height:260px;background:white;border-radius:16px;touch-action:none;border:2px solid #eee}.palette{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.dot{width:32px;height:32px;padding:0;border:3px solid white}.track{height:190px;background:linear-gradient(#a5e4ff 0 60%,#6d6d78 60%);border-radius:20px;position:relative;overflow:hidden}.roadline{position:absolute;top:72%;width:100%;border-top:4px dashed white}.car{position:absolute;bottom:42px;left:5%;font-size:55px;transition:left 1.2s ease}.small{font-size:13px;color:#6e6990}.stars{font-weight:bold} @media(max-width:520px){main{padding:12px}.hero{padding:16px}.avatar{font-size:60px}.world{height:300px}.player{font-size:45px}}
+
+/* ورود تازه و نقشه پیکسلی سبک */
+.pixel-bg{background-color:#dff6ff;background-image:linear-gradient(90deg,#ffffff55 1px,transparent 1px),linear-gradient(#ffffff55 1px,transparent 1px);background-size:18px 18px}
+.entry-card{max-width:620px;margin:5vh auto;background:#fff;border:4px solid #302b65;border-radius:24px;padding:24px;box-shadow:7px 8px 0 #302b65}
+.entry-title{font-size:clamp(25px,5vw,38px);line-height:1.5;color:#342c70;margin:4px 0}
+.name-input{width:100%;padding:16px;border:3px solid #c9c2ff;border-radius:15px;font:inherit;font-size:18px;margin:12px 0}
+.primary{background:#ffca55;border:3px solid #302b65;box-shadow:4px 5px 0 #302b65;font-weight:bold}
+.avatar-picks{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.avatar-picks button{font-size:34px;border:2px solid #dedaff;padding:8px 14px}
+.avatar-picks button.selected{background:#fff0b8;border:3px solid #6257e8}
+.portal{background:linear-gradient(145deg,#a9e9ff,#d9f8d5 58%,#ffe9a8);border:4px solid #302b65;border-radius:26px;padding:26px;text-align:center;box-shadow:6px 7px 0 #302b65}
+.portal-avatar{font-size:82px;image-rendering:pixelated}
+.map-board{background:#b9ecad;border:4px solid #302b65;border-radius:24px;padding:18px;position:relative;overflow:hidden;background-image:radial-gradient(#ffffff88 2px,transparent 2px);background-size:24px 24px}
+.map-road{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:600px;margin:18px auto}
+.map-stop{min-height:92px;border:3px solid #302b65;box-shadow:4px 4px 0 #302b65;background:#fff9d9;font-weight:bold}
+.map-stop.locked{opacity:.55;filter:grayscale(.5)}
+.map-stop.current{background:#ffe18a;outline:4px solid #fff;transform:translateY(-2px)}
+.map-stop span{display:block;font-size:30px;margin-bottom:5px}
+@media(min-width:600px){.map-road{grid-template-columns:repeat(5,minmax(0,1fr))}.entry-card{margin-top:7vh}}
 </style></head>
 <body>
 <header><span>🌈 شهر یادگیری</span><span style="display:flex;align-items:center;gap:12px"><button id="voiceToggle" onclick="toggleVoice()" style="padding:8px 11px;border-radius:12px">🔊 صدا روشن</button><span class="stars">⭐ <b id="stars">0</b></span></span></header>
 <main>
-<section id="home" class="screen on">
+<section id="setup" class="screen on pixel-bg">
+<div class="entry-card">
+<div style="font-size:54px;text-align:center">🌈 🏰 ⭐</div>
+<h1 class="entry-title" style="text-align:center">به شهر یادگیری خوش آمدی!</h1>
+<p style="text-align:center">اول قهرمان خودت را بساز؛ بعد با هم وارد یک ماجرای رنگارنگ می‌شویم.</p>
+<label for="playerName"><b>اسم قهرمانت چیه؟</b></label>
+<input id="playerName" class="name-input" maxlength="18" placeholder="مثلاً آریا..." autocomplete="nickname">
+<b>قهرمانت را انتخاب کن:</b>
+<div class="avatar-picks" id="avatarPicks">
+<button type="button" class="selected" onclick="chooseAvatar('🧒🏻',this)">🧒🏻</button><button type="button" onclick="chooseAvatar('👧🏻',this)">👧🏻</button><button type="button" onclick="chooseAvatar('🧑🏻‍🚀',this)">🧑🏻‍🚀</button><button type="button" onclick="chooseAvatar('🧙🏻',this)">🧙🏻</button><button type="button" onclick="chooseAvatar('🦸🏻',this)">🦸🏻</button>
+</div>
+<button class="primary" style="width:100%;font-size:19px" onclick="createHero()">ساخت قهرمان من ✨</button>
+<p class="small" style="text-align:center">اسم و انتخابت روی همین دستگاه ذخیره می‌شود.</p>
+</div></section>
+<section id="portal" class="screen pixel-bg">
+<div class="entry-card portal">
+<div style="font-size:25px">✨ ماجراجوی کوچک ✨</div>
+<div class="portal-avatar" id="portalAvatar">🧒🏻</div>
+<h1 class="entry-title">سلام <span id="portalName">قهرمان</span>!</h1>
+<p>جهان‌های شگفت‌انگیز منتظر تو هستند. آماده‌ای؟</p>
+<button class="primary" style="width:100%;font-size:23px;padding:18px" onclick="go('map')">ورود به جهان 🌍</button>
+<button style="margin-top:14px" onclick="go('setup')">تغییر نام یا قهرمان</button>
+</div></section>
+<section id="map" class="screen">
+<div class="bar"><div><b id="mapGreeting">نقشه ماجراجویی</b><div class="small">از نخستین شهر شروع کن؛ راه‌های بعدی کم‌کم باز می‌شوند.</div></div><button class="back" onclick="go('portal')">خانه</button></div>
+<div class="map-board">
+<div style="text-align:center;font-size:34px">☀️ 🏔️ 🌲 🏰 🌈</div>
+<h2 style="text-align:center;margin:8px">نقشه جهان‌های یادگیری</h2>
+<div class="map-road" id="mapRoad"></div>
+</div>
+<div class="grid">
+<button class="tile" onclick="go('school')"><span>📚</span>رفتن به مأموریت‌های درسی</button>
+<button class="tile" onclick="go('world')"><span>🕹️</span>گشت‌وگذار و حرکت</button>
+<button class="tile" onclick="go('art')"><span>🎨</span>کارگاه خلاقیت</button>
+</div>
+</section>\n<section id="home" class="screen">
 <div class="hero"><div><h2>سلام قهرمان! 🌟</h2><p>آماده‌ای شهر رو بگردی، مأموریت انجام بدی و ستاره بگیری؟</p></div><div class="avatar">🧒🏻</div></div>
 <h3>ماجراجویی رو انتخاب کن</h3>
 <div class="grid">
@@ -41,6 +95,13 @@
 </main>
 <script>
 let stars=Number(localStorage.getItem('shahrStars')||0);
+let heroName=localStorage.getItem('shahrHeroName')||'';
+let heroAvatar=localStorage.getItem('shahrHeroAvatar')||'🧒🏻';
+function chooseAvatar(emoji,btn){heroAvatar=emoji;document.querySelectorAll('#avatarPicks button').forEach(x=>x.classList.remove('selected'));btn.classList.add('selected')}
+function createHero(){const n=document.getElementById('playerName').value.trim();if(!n){document.getElementById('playerName').focus();return}heroName=n;localStorage.setItem('shahrHeroName',heroName);localStorage.setItem('shahrHeroAvatar',heroAvatar);showPortal()}
+function showPortal(){document.getElementById('portalName').textContent=heroName||'قهرمان';document.getElementById('portalAvatar').textContent=heroAvatar;document.getElementById('mapGreeting').textContent='نقشه '+(heroName||'قهرمان');document.getElementById('player').textContent=heroAvatar;renderMap();go('portal')}
+function renderMap(){const root=document.getElementById('mapRoad');if(!root)return;root.innerHTML='';for(let i=1;i<=100;i++){const b=document.createElement('button');b.className='map-stop '+(i===1?'current':'locked');b.innerHTML='<span>'+(i===1?'🏡':i%10===0?'🏰':'🔒')+'</span>'+(i===1?'شهر اول':('مرحله '+i));b.disabled=i!==1;b.onclick=()=>go('school');root.appendChild(b)}}
+
 let voiceOn=localStorage.getItem('shahrVoice')!=='off';
 function paintHeader(){document.getElementById('stars').textContent=stars;document.getElementById('voiceToggle').textContent=voiceOn?'🔊 صدا روشن':'🔇 صدا خاموش'}
 function addStar(){stars++;localStorage.setItem('shahrStars',stars);paintHeader()}
@@ -93,5 +154,5 @@ function answerLesson(i){let q=lessons[lessonKey][qi],f=document.getElementById(
 let shapes=['🔺','🔵','🟨','🟢','🟣'],target='🔺';function newShape(){target=shapes[Math.floor(Math.random()*shapes.length)];document.getElementById('shapeTarget').textContent=target;document.getElementById('shapeFeedback').textContent='شکل همسان را انتخاب کن.'}function shapeAnswer(v){let f=document.getElementById('shapeFeedback');if(v===target){f.textContent='درست گفتی! ⭐';addStar()}else f.textContent='یک بار دیگر امتحان کن.'}
 function vehicle(v){document.getElementById('car').textContent=v;document.getElementById('car').style.left='5%';document.getElementById('raceFeedback').textContent='آماده حرکت!'}function drive(){let c=document.getElementById('car');c.style.left='82%';document.getElementById('raceFeedback').textContent='به خط پایان رسیدی! 🏁';addStar();setTimeout(()=>c.style.left='5%',1600)}
 let color='#f45b91',cv=document.getElementById('paint'),ctx=cv.getContext('2d'),down=false;['#f45b91','#ffb52e','#38b9e8','#5cc77a','#8065dc','#222222','#ffffff'].forEach(c=>{let b=document.createElement('button');b.className='dot';b.style.background=c;b.onclick=()=>color=c;document.getElementById('palette').append(b)});function point(e){let r=cv.getBoundingClientRect();return[(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height]}cv.onpointerdown=e=>{down=true;ctx.beginPath();ctx.moveTo(...point(e));cv.setPointerCapture(e.pointerId)};cv.onpointermove=e=>{if(!down)return;ctx.strokeStyle=color;ctx.lineWidth=12;ctx.lineCap='round';ctx.lineTo(...point(e));ctx.stroke()};cv.onpointerup=()=>down=false;cv.onpointercancel=()=>down=false;function clearPaint(){ctx.clearRect(0,0,cv.width,cv.height)}function savePaint(){let a=document.createElement('a');a.download='naghashi.png';a.href=cv.toDataURL('image/png');a.click()}
-renderCurriculum();\nif('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+renderCurriculum();\nif(heroName){document.getElementById('playerName').value=heroName;document.querySelectorAll('#avatarPicks button').forEach(b=>{if(b.textContent===heroAvatar){b.classList.add('selected');document.querySelector('#avatarPicks button').classList.remove('selected')}});showPortal()}\nif('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script></body></html>
