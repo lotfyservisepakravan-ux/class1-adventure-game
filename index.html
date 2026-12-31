@@ -110,12 +110,68 @@ body:has(.adventure-entry.on) main{padding:0;max-width:none}
  .portal-emblem{width:58px;height:58px;font-size:37px;margin:5px auto}
  .scene-gate{left:36%;bottom:37%;transform:scale(.7);transform-origin:bottom center}
  .portal-hero{left:47%;bottom:26%}
-}</style></head>
+}
+/* Animated pixel character and living adventure scene */
+.pixel-person{position:absolute;width:42px;height:70px;image-rendering:pixelated;transform-origin:50% 100%;filter:drop-shadow(3px 4px 0 #24334b55);--face:1}
+.pixel-person .p-head{position:absolute;left:11px;top:2px;width:22px;height:22px;background:#f4bd8e;border:3px solid #392d3b;box-shadow:inset 0 -4px #d98f6e}
+.pixel-person .p-hair{position:absolute;z-index:2;left:9px;top:0;width:26px;height:10px;background:#49352f;border:2px solid #392d3b}
+.pixel-person .p-body{position:absolute;left:8px;top:25px;width:27px;height:25px;background:#e84e64;border:3px solid #392d3b}
+.pixel-person .p-scarf{position:absolute;z-index:3;left:10px;top:25px;width:22px;height:5px;background:#ffd45b;border:2px solid #392d3b}
+.pixel-person .p-arm{position:absolute;top:29px;width:9px;height:23px;background:#f4bd8e;border:3px solid #392d3b;transform-origin:50% 3px}
+.pixel-person .p-arm.a{left:2px}.pixel-person .p-arm.b{right:1px}
+.pixel-person .p-leg{position:absolute;top:48px;width:11px;height:19px;background:#385eaa;border:3px solid #392d3b;transform-origin:50% 2px}
+.pixel-person .p-leg.a{left:9px}.pixel-person .p-leg.b{right:7px}
+.pixel-person .p-foot{position:absolute;bottom:0;width:16px;height:6px;background:#f5d16b;border:2px solid #392d3b}
+.pixel-person .p-leg.a .p-foot{left:-5px}.pixel-person .p-leg.b .p-foot{right:-5px}
+.pixel-person.walking{animation:pixel-bounce .22s steps(2,end) infinite}
+.pixel-person.walking .p-leg.a{animation:leg-a .22s steps(2,end) infinite}
+.pixel-person.walking .p-leg.b{animation:leg-b .22s steps(2,end) infinite}
+.pixel-person.walking .p-arm.a{animation:arm-a .22s steps(2,end) infinite}
+.pixel-person.walking .p-arm.b{animation:arm-b .22s steps(2,end) infinite}
+.pixel-person.jumping{animation:pixel-jump .48s ease-out}
+@keyframes pixel-bounce{50%{translate:0 -3px}}
+@keyframes leg-a{50%{transform:rotate(25deg)}}
+@keyframes leg-b{50%{transform:rotate(-25deg)}}
+@keyframes arm-a{50%{transform:rotate(-24deg)}}
+@keyframes arm-b{50%{transform:rotate(24deg)}}
+@keyframes pixel-jump{35%{translate:0 -55px}100%{translate:0 0}}
+.scene-hero.pixel-person{width:54px;height:90px;left:48%;bottom:17%;z-index:3;animation:scene-patrol 14s ease-in-out infinite alternate}
+.scene-hero.pixel-person .p-head{left:15px;width:25px;height:25px}
+.scene-hero.pixel-person .p-hair{left:13px;width:29px}
+.scene-hero.pixel-person .p-body{left:11px;top:28px;width:32px;height:30px}
+.scene-hero.pixel-person .p-scarf{left:14px;top:29px;width:25px}
+.scene-hero.pixel-person .p-arm{top:33px;height:27px}
+.scene-hero.pixel-person .p-leg{top:56px;height:25px}
+@keyframes scene-patrol{0%{left:38%}45%{left:49%}100%{left:61%}}
+.scene-sky .scene-cloud{animation:cloud-drift 22s ease-in-out infinite alternate}
+.cloud-b{animation-duration:30s!important}
+@keyframes cloud-drift{to{translate:38px 0}}
+.scene-sun{animation:sun-glow 3s ease-in-out infinite alternate}
+@keyframes sun-glow{to{filter:drop-shadow(0 0 18px #fff5a6);transform:scale(1.06)}}
+.scene-castle:after{content:"";position:absolute;top:-48px;right:18%;width:5px;height:42px;background:#624b63}
+.scene-castle b:after{content:"";position:absolute;top:-35px;left:0;border-top:12px solid transparent;border-bottom:12px solid transparent;border-left:24px solid #e64f67;animation:flag-wave .7s ease-in-out infinite alternate}
+@keyframes flag-wave{to{transform:skewY(-12deg) scaleX(.8);transform-origin:left}}
+.scene-tree{animation:tree-sway 2.8s ease-in-out infinite alternate}
+.tree-b{animation-delay:-1.3s}
+@keyframes tree-sway{to{transform:rotate(2deg)}}
+.world{isolation:isolate}
+.world:after{content:"";position:absolute;z-index:0;left:-15%;right:-15%;bottom:58px;height:34px;background:repeating-linear-gradient(90deg,#ffffff30 0 18px,transparent 18px 36px);animation:ground-scroll 3s linear infinite}
+@keyframes ground-scroll{to{translate:-36px 0}}
+.world .player.pixel-person{left:12%;bottom:64px;z-index:4;transition:left .18s linear}
+.world .player .p-head{background:#f4bd8e}
+.world .cloud{animation:cloud-drift 18s ease-in-out infinite alternate}
+.world .coin{animation:coin-float .7s steps(2,end) infinite alternate}
+@keyframes coin-float{to{transform:translateY(-12px) rotate(8deg)}}
+.world .house{animation:house-breathe 2s ease-in-out infinite alternate}
+@keyframes house-breathe{to{transform:translateY(-3px)}}
+.world .tree{animation:tree-sway 2.3s ease-in-out infinite alternate;transform-origin:bottom center}
+@media(prefers-reduced-motion:reduce){.pixel-person,.scene-cloud,.scene-sun,.scene-tree,.world .coin,.world .house,.world:after{animation:none!important}}
+</style></head>
 <body>
 <header><span>🌈 شهر یادگیری</span><span style="display:flex;align-items:center;gap:12px"><button id="voiceToggle" onclick="toggleVoice()" style="padding:8px 11px;border-radius:12px">🔊 صدا روشن</button><span class="stars">⭐ <b id="stars">0</b></span></span></header>
 <main>
 <section id="setup" class="screen on adventure-entry">
-<div class="scene-sky"><span class="scene-sun">☀</span><span class="scene-cloud cloud-a">☁</span><span class="scene-cloud cloud-b">☁</span><div class="scene-mountains"></div><div class="scene-hills"></div><div class="scene-castle"><i></i><i></i><i></i><b>🏰</b></div><div class="scene-tree tree-a">🌳</div><div class="scene-tree tree-b">🌲</div><div class="scene-path"></div><div class="scene-hero" id="setupHero">🧒🏻</div><div class="scene-sign">ماجراجویی بزرگ از اینجا شروع می‌شود!</div></div>
+<div class="scene-sky"><span class="scene-sun">☀</span><span class="scene-cloud cloud-a">☁</span><span class="scene-cloud cloud-b">☁</span><div class="scene-mountains"></div><div class="scene-hills"></div><div class="scene-castle"><i></i><i></i><i></i><b>🏰</b></div><div class="scene-tree tree-a">🌳</div><div class="scene-tree tree-b">🌲</div><div class="scene-path"></div><div class="scene-hero pixel-person" id="setupHero" aria-label="قهرمان در حال راه رفتن"><i class="p-hair"></i><i class="p-head"></i><i class="p-body"></i><i class="p-scarf"></i><i class="p-arm a"></i><i class="p-arm b"></i><i class="p-leg a"><b class="p-foot"></b></i><i class="p-leg b"><b class="p-foot"></b></i></div><div class="scene-sign">ماجراجویی بزرگ از اینجا شروع می‌شود!</div></div>
 <div class="entry-panel"><div class="pixel-kicker">✦ شهر یادگیری ✦</div><h1>قهرمان دنیای خودت شو!</h1><p>نامت را انتخاب کن تا دروازه‌ی سرزمین‌های یادگیری به رویت باز شود.</p><label for="playerName"><b>نام قهرمان</b></label><input id="playerName" class="name-input" maxlength="18" placeholder="اسم خودت را بنویس..." autocomplete="nickname"><b>همراه ماجراجویی‌ات را انتخاب کن</b><div class="avatar-picks" id="avatarPicks"><button type="button" class="selected" onclick="chooseAvatar('🧒🏻',this)">🧒🏻</button><button type="button" onclick="chooseAvatar('👧🏻',this)">👧🏻</button><button type="button" onclick="chooseAvatar('🧑🏻‍🚀',this)">🧑🏻‍🚀</button><button type="button" onclick="chooseAvatar('🧙🏻',this)">🧙🏻</button><button type="button" onclick="chooseAvatar('🦸🏻',this)">🦸🏻</button></div><button class="primary entry-start" onclick="createHero()">ساخت قهرمان و شروع ماجرا <span>➜</span></button><small>پیشرفت بازی روی همین دستگاه ذخیره می‌شود.</small></div>
 </section>
 <section id="portal" class="screen adventure-entry portal-scene">
@@ -146,9 +202,9 @@ body:has(.adventure-entry.on) main{padding:0;max-width:none}
 </div><p class="small">هر پاسخ درست و هر مأموریت کامل، یک ستاره به گنجینه‌ات اضافه می‌کند.</p>
 </section>
 <section id="world" class="screen"><div class="bar"><button class="back" onclick="go('home')">↩ برگشت</button><h3>ماجراجویی در شهر</h3></div>
-<div class="world"><div class="sun">☀️</div><div class="cloud">☁️</div><div class="world-label" id="worldLabel">مأموریت: به مدرسه برس!</div><div class="hill">🌼</div><div class="tree">🌳</div><div class="house">🏫</div><div class="ground"></div><div class="coin" id="coin" style="left:48%">⭐</div><div class="player" id="player">🧒🏻</div></div>
+<div class="world"><div class="sun">☀️</div><div class="cloud">☁️</div><div class="world-label" id="worldLabel">مأموریت: به مدرسه برس!</div><div class="hill">🌼</div><div class="tree">🌳</div><div class="house">🏫</div><div class="ground"></div><div class="coin" id="coin" style="left:48%">⭐</div><div class="player pixel-person" id="player" aria-label="قهرمان"><i class="p-hair"></i><i class="p-head"></i><i class="p-body"></i><i class="p-scarf"></i><i class="p-arm a"></i><i class="p-arm b"></i><i class="p-leg a"><b class="p-foot"></b></i><i class="p-leg b"><b class="p-foot"></b></i></div></div>
 <p class="hint" id="worldHint">با دکمه‌های چپ و راست حرکت کن؛ ستاره را جمع کن و به مدرسه برس.</p>
-<div class="controls"><button onclick="movePlayer(-8)">◀ چپ</button><button onclick="jumpPlayer()">⬆ پرش</button><button onclick="movePlayer(8)">راست ▶</button></div>
+<div class="controls"><button onpointerdown="startWalk(-5)" onpointerup="stopWalk()" onpointerleave="stopWalk()" onpointercancel="stopWalk()" onclick="movePlayer(-5)">◀ چپ</button><button onclick="jumpPlayer()">⬆ پرش</button><button onpointerdown="startWalk(5)" onpointerup="stopWalk()" onpointerleave="stopWalk()" onpointercancel="stopWalk()" onclick="movePlayer(5)">راست ▶</button></div>
 </section>
 <section id="school" class="screen"><div class="panel"><h3>🗺️ شهرهای یادگیری</h3><p class="small">بخش‌های کتاب‌ها را به ترتیب در شهرها انجام بده.</p><div id="curriculumCities" class="grid"></div><div id="curriculumLessons"></div></div><div class="bar"><button class="back" onclick="go('home')">↩ برگشت</button><h3>مدرسه یادگیری</h3></div>
 <div class="grid">
@@ -168,9 +224,9 @@ body:has(.adventure-entry.on) main{padding:0;max-width:none}
 let stars=Number(localStorage.getItem('shahrStars')||0);
 let heroName=localStorage.getItem('shahrHeroName')||'';
 let heroAvatar=localStorage.getItem('shahrHeroAvatar')||'🧒🏻';
-function chooseAvatar(emoji,btn){heroAvatar=emoji;document.querySelectorAll('#avatarPicks button').forEach(x=>x.classList.remove('selected'));btn.classList.add('selected');const h=document.getElementById('setupHero');if(h)h.textContent=emoji}
+function chooseAvatar(emoji,btn){heroAvatar=emoji;document.querySelectorAll('#avatarPicks button').forEach(x=>x.classList.remove('selected'));btn.classList.add('selected');const h=document.getElementById('setupHero');if(h)h.dataset.avatar=emoji}
 function createHero(){const n=document.getElementById('playerName').value.trim();if(!n){document.getElementById('playerName').focus();return}heroName=n;localStorage.setItem('shahrHeroName',heroName);localStorage.setItem('shahrHeroAvatar',heroAvatar);showPortal()}
-function showPortal(){document.getElementById('portalName').textContent=heroName||'قهرمان';document.getElementById('portalAvatar').textContent=heroAvatar;document.getElementById('portalAvatarBadge').textContent=heroAvatar;document.getElementById('mapGreeting').textContent='نقشه '+(heroName||'قهرمان');document.getElementById('player').textContent=heroAvatar;renderMap();go('portal')}
+function showPortal(){document.getElementById('portalName').textContent=heroName||'قهرمان';document.getElementById('portalAvatar').textContent=heroAvatar;document.getElementById('portalAvatarBadge').textContent=heroAvatar;document.getElementById('mapGreeting').textContent='نقشه '+(heroName||'قهرمان');document.getElementById('player').dataset.avatar=heroAvatar;renderMap();go('portal')}
 function renderMap(){const root=document.getElementById('mapRoad');if(!root)return;root.innerHTML='';for(let i=1;i<=100;i++){const b=document.createElement('button');b.className='map-stop '+(i===1?'current':'locked');b.innerHTML='<span>'+(i===1?'🏡':i%10===0?'🏰':'🔒')+'</span>'+(i===1?'شهر اول':('مرحله '+i));b.disabled=i!==1;b.onclick=()=>go('school');root.appendChild(b)}}
 
 let voiceOn=localStorage.getItem('shahrVoice')!=='off';
@@ -180,8 +236,9 @@ function speak(text){if(!voiceOn||!('speechSynthesis'in window))return;window.sp
 function toggleVoice(){voiceOn=!voiceOn;localStorage.setItem('shahrVoice',voiceOn?'on':'off');if(!voiceOn&&'speechSynthesis'in window)window.speechSynthesis.cancel();paintHeader();if(voiceOn)speak('سلام قهرمان! من فرشته مهربان هستم. بیا با هم یاد بگیریم!')}
 paintHeader();
 function go(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));document.getElementById(id).classList.add('on')}
-let px=12,gotCoin=false,arrived=false;document.addEventListener('keydown',e=>{if(!document.getElementById('world').classList.contains('on'))return;if(e.key==='ArrowLeft'||e.key==='a')movePlayer(5);if(e.key==='ArrowRight'||e.key==='d')movePlayer(-5);if(e.key==='ArrowUp'||e.key===' ')jumpPlayer()});function movePlayer(n){px=Math.max(2,Math.min(87,px+n));document.getElementById('player').style.left=px+'%';if(!gotCoin&&px>43&&px<59){gotCoin=true;document.getElementById('coin').style.display='none';addStar();document.getElementById('worldHint').textContent='آفرین! ستاره را گرفتی. حالا به مدرسه برس.'}if(px>78&&!arrived){arrived=true;addStar();document.getElementById('worldLabel').textContent='مأموریت انجام شد!';document.getElementById('worldHint').textContent='تبریک! به مدرسه رسیدی و یک ستاره گرفتی.'}}
-function jumpPlayer(){let p=document.getElementById('player');p.style.bottom='130px';setTimeout(()=>p.style.bottom='64px',400)}
+let px=12,gotCoin=false,arrived=false;document.addEventListener('keydown',e=>{if(!document.getElementById('world').classList.contains('on'))return;if(e.key==='ArrowLeft'||e.key==='a')movePlayer(5);if(e.key==='ArrowRight'||e.key==='d')movePlayer(-5);if(e.key==='ArrowUp'||e.key===' ')jumpPlayer()});function movePlayer(n){px=Math.max(2,Math.min(87,px+n));const p=document.getElementById('player');p.style.left=px+'%';p.style.setProperty('--face',n<0?-1:1);p.classList.add('walking');clearTimeout(window.walkStopTimer);window.walkStopTimer=setTimeout(()=>p.classList.remove('walking'),260);if(!gotCoin&&px>43&&px<59){gotCoin=true;document.getElementById('coin').style.display='none';addStar();document.getElementById('worldHint').textContent='آفرین! ستاره را گرفتی. حالا به مدرسه برس.'}if(px>78&&!arrived){arrived=true;addStar();document.getElementById('worldLabel').textContent='مأموریت انجام شد!';document.getElementById('worldHint').textContent='تبریک! به مدرسه رسیدی و یک ستاره گرفتی.'}}
+let walkLoop=null;function startWalk(n){stopWalk();movePlayer(n);walkLoop=setInterval(()=>movePlayer(n),180)}function stopWalk(){if(walkLoop){clearInterval(walkLoop);walkLoop=null}const p=document.getElementById('player');if(p)p.classList.remove('walking')}
+function jumpPlayer(){let p=document.getElementById('player');p.classList.remove('jumping');void p.offsetWidth;p.classList.add('jumping');setTimeout(()=>p.classList.remove('jumping'),500)}
 const lessons={
 fa:[['کدام واژه با «آ» آغاز می‌شود؟',['آب 💧','سیب 🍎','نان 🍞'],0],['کدام واژه نام یک جانور است؟',['مداد ✏️','گربه 🐱','کتاب 📘'],1],['حرف اول «بابا» چیست؟',['ب','م','س'],0],['کدام واژه با صدای «م» آغاز می‌شود؟',['ماه 🌙','آب 💧','نان 🍞'],0],['کدام واژه به معنی روشنایی روز است؟',['شب','روز','مداد'],1],['کدام گزینه یک جمله است؟',['بابا آمد.','بابا','آمد'],0]],
 writing:[['برای نوشتن از چه چیزی کمک می‌گیریم؟',['مداد ✏️','قاشق 🥄','توپ ⚽'],0],['در پایان جمله خبری چه می‌گذاریم؟',['نقطه .','ویرگول ،','علامت سؤال ؟'],0],['کدام واژه درست نوشته شده است؟',['آب','ابب','آبب'],0],['کدام مورد یک حرف است؟',['ب','بابا','باران'],0],['جای خالی را کامل کن: مـ + ا = ؟',['ما','مو','می'],0]],
