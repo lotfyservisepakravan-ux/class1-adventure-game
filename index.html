@@ -53,34 +53,75 @@ body:has(#setup.on) main,body:has(#portal.on) main{max-width:none;padding:0}
 .pixel-stars{position:absolute;z-index:1;font-size:25px;animation:twinkle 2s steps(2) infinite}
 @keyframes twinkle{50%{opacity:.35;transform:translateY(-5px)}}
 @media(max-width:480px){#setup.on,#portal.on{padding:12px}#setup .entry-card,#portal .entry-card{padding:17px}#setup .entry-card>div:first-child{height:120px}}
-</style></head>
+
+/* بازطراحی صحنه‌ای: محیط بازی تمام‌صفحه با پنل ورود */
+body:has(.adventure-entry.on){background:#17284d}
+body:has(.adventure-entry.on) header{display:none}
+body:has(.adventure-entry.on) main{padding:0;max-width:none}
+.adventure-entry.on{display:block!important;position:relative;min-height:100svh;overflow:hidden;background:#72cbed}
+.scene-sky{position:absolute;inset:0;overflow:hidden;background:linear-gradient(#66c5f1 0%,#b9efff 54%,#a3db77 54%,#4eaa59 100%)}
+.scene-sun{position:absolute;top:5%;left:8%;font-size:clamp(40px,7vw,78px);color:#ffe16a;text-shadow:5px 5px 0 #e9a33d}
+.scene-cloud{position:absolute;color:#fff;font-size:clamp(48px,8vw,90px);text-shadow:5px 5px 0 #9bdcf1}
+.cloud-a{top:10%;left:32%}.cloud-b{top:20%;right:9%}
+.scene-mountains{position:absolute;bottom:34%;left:-5%;width:110%;height:34%;background:#78a6c7;clip-path:polygon(0 100%,15% 25%,25% 62%,42% 0,60% 72%,75% 20%,100% 100%);filter:drop-shadow(0 8px 0 #527fa5)}
+.scene-hills{position:absolute;bottom:23%;left:-5%;width:110%;height:28%;background:#79c66a;clip-path:ellipse(60% 50% at 50% 100%)}
+.scene-castle{position:absolute;right:12%;bottom:27%;width:clamp(130px,22vw,250px);height:clamp(150px,25vw,270px);background:#e7b879;border:7px solid #624b63;box-shadow:10px 10px 0 #624b6388}
+.scene-castle:before{content:"";position:absolute;left:-13px;right:-13px;top:-35px;height:42px;background:repeating-linear-gradient(90deg,#624b63 0 24px,transparent 24px 40px);border-bottom:7px solid #624b63}
+.scene-castle i{position:absolute;bottom:0;width:23%;height:43%;background:#936a83;border:5px solid #624b63}
+.scene-castle i:first-child{left:8%}.scene-castle i:nth-child(2){right:8%}
+.scene-castle b{position:absolute;bottom:-4px;left:35%;font-size:clamp(34px,6vw,66px)}
+.scene-tree{position:absolute;bottom:23%;font-size:clamp(48px,8vw,88px);filter:drop-shadow(5px 7px 0 #356d4d)}
+.tree-a{left:9%}.tree-b{left:28%;bottom:26%}
+.scene-path{position:absolute;bottom:-12%;left:31%;width:36%;height:44%;background:#e7c58d;border:7px solid #9b795b;border-radius:50% 50% 0 0;transform:perspective(180px) rotateX(18deg)}
+.scene-hero{position:absolute;z-index:2;bottom:18%;left:47%;font-size:clamp(55px,9vw,95px);filter:drop-shadow(6px 8px 0 #27455b);animation:hero-bob 1.4s steps(2) infinite alternate}
+@keyframes hero-bob{to{transform:translateY(-9px)}}
+.scene-sign{position:absolute;bottom:5%;left:50%;transform:translateX(-50%);padding:10px 20px;background:#fff1b9;border:4px solid #604d58;box-shadow:5px 5px 0 #604d58;color:#4d3d50;font-weight:900;white-space:nowrap}
+.entry-panel{position:absolute;z-index:5;top:50%;left:5%;transform:translateY(-50%);width:min(390px,43vw);padding:clamp(17px,2.5vw,28px);background:#fff8df;border:5px solid #493b58;box-shadow:9px 10px 0 #493b58;border-radius:5px;text-align:center;color:#3d3552}
+.entry-panel h1{font-size:clamp(22px,3vw,32px);line-height:1.5;margin:8px 0;color:#3d3552;text-shadow:2px 2px #ffdb78}
+.entry-panel p{line-height:1.9;font-size:14px}
+.pixel-kicker{font-weight:900;color:#98633c;letter-spacing:1px}
+.entry-panel .name-input{width:100%;border:3px solid #493b58;border-radius:5px;background:#fff;padding:13px;font:inherit;margin:10px 0 16px}
+.entry-panel .avatar-picks{justify-content:center;gap:7px}
+.entry-panel .avatar-picks button{padding:7px 10px;border:3px solid #493b58;border-radius:5px;font-size:27px;box-shadow:0 4px 0 #493b58}
+.entry-panel .avatar-picks button.selected{background:#ffdb78;transform:translateY(-3px)}
+.entry-start{width:100%;margin-top:12px;padding:16px!important;border:4px solid #493b58!important;border-radius:5px!important;background:#ffca49!important;box-shadow:0 6px 0 #493b58!important;font-size:17px;font-weight:900}
+.entry-panel small{display:block;margin-top:14px;color:#7c7180}
+.portal-panel{left:auto;right:5%;width:min(390px,43vw)}
+.portal-emblem{font-size:58px;width:92px;height:92px;margin:12px auto;background:#a9e5fa;border:4px solid #493b58;display:grid;place-items:center;box-shadow:5px 5px 0 #493b58}
+.portal-hero{left:43%;bottom:18%}
+.scene-gate{position:absolute;z-index:2;left:39%;bottom:24%;width:clamp(105px,16vw,180px);height:clamp(135px,20vw,220px);border:9px solid #564365;border-bottom:0;border-radius:90px 90px 0 0;background:linear-gradient(90deg,#7358b8,#d4a9ff,#7358b8);box-shadow:0 0 0 8px #f7d56b,0 0 32px #fff;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-shadow:2px 2px #493b58;font-size:14px}
+.scene-gate span{font-size:24px}
+.change-hero{background:transparent!important;box-shadow:none!important;text-decoration:underline;margin-top:12px;color:#51445c}
+@media(max-width:650px){
+ .adventure-entry.on{min-height:100svh}
+ .scene-castle{right:3%;bottom:35%;transform:scale(.72);transform-origin:bottom right}
+ .tree-a{left:2%;bottom:31%}.tree-b{left:24%;bottom:33%}
+ .scene-path{left:25%;width:55%;height:35%}
+ .scene-hero{left:44%;bottom:25%}
+ .entry-panel,.portal-panel{top:auto;bottom:12px;left:12px;right:12px;transform:none;width:auto;padding:13px 16px;max-height:66svh;overflow:auto}
+ .entry-panel h1{font-size:22px;margin:4px}
+ .entry-panel p{margin:5px 0;font-size:12px}
+ .entry-panel .name-input{padding:9px;margin:5px 0 9px}
+ .entry-panel .avatar-picks{margin:7px 0}
+ .entry-panel .avatar-picks button{font-size:22px;padding:5px 8px}
+ .entry-start{padding:11px!important;margin-top:5px}
+ .entry-panel small{margin-top:7px}
+ .scene-sign{bottom:calc(66svh + 20px);font-size:11px;padding:7px 10px}
+ .portal-emblem{width:58px;height:58px;font-size:37px;margin:5px auto}
+ .scene-gate{left:36%;bottom:37%;transform:scale(.7);transform-origin:bottom center}
+ .portal-hero{left:47%;bottom:26%}
+}</style></head>
 <body>
 <header><span>🌈 شهر یادگیری</span><span style="display:flex;align-items:center;gap:12px"><button id="voiceToggle" onclick="toggleVoice()" style="padding:8px 11px;border-radius:12px">🔊 صدا روشن</button><span class="stars">⭐ <b id="stars">0</b></span></span></header>
 <main>
-<section id="setup" class="screen on pixel-bg">
-<div class="entry-card">
-<div style="font-size:54px;text-align:center">🌈 🏰 ⭐</div>
-<h1 class="entry-title" style="text-align:center">به شهر یادگیری خوش آمدی!</h1>
-<p style="text-align:center">اول قهرمان خودت را بساز؛ بعد با هم وارد یک ماجرای رنگارنگ می‌شویم.</p>
-<label for="playerName"><b>اسم قهرمانت چیه؟</b></label>
-<input id="playerName" class="name-input" maxlength="18" placeholder="مثلاً آریا..." autocomplete="nickname">
-<b>قهرمانت را انتخاب کن:</b>
-<div class="avatar-picks" id="avatarPicks">
-<button type="button" class="selected" onclick="chooseAvatar('🧒🏻',this)">🧒🏻</button><button type="button" onclick="chooseAvatar('👧🏻',this)">👧🏻</button><button type="button" onclick="chooseAvatar('🧑🏻‍🚀',this)">🧑🏻‍🚀</button><button type="button" onclick="chooseAvatar('🧙🏻',this)">🧙🏻</button><button type="button" onclick="chooseAvatar('🦸🏻',this)">🦸🏻</button>
-</div>
-<button class="primary" style="width:100%;font-size:19px" onclick="createHero()">ساخت قهرمان من ✨</button>
-<p class="small" style="text-align:center">اسم و انتخابت روی همین دستگاه ذخیره می‌شود.</p>
-</div></section>
-<section id="portal" class="screen pixel-bg">
-<div class="pixel-stars" style="top:8%;left:9%">✦</div><div class="pixel-stars" style="top:18%;right:10%">✦</div><div class="pixel-stars" style="bottom:13%;left:12%">✦</div>
-<div class="entry-card">
-<div>✦ دنیای ماجراجویی تو ✦</div>
-<div class="portal-avatar" id="portalAvatar">🧒🏻</div>
-<h1 class="entry-title">قهرمان <span id="portalName">ماجراجو</span>!</h1>
-<p>دروازه‌ی جهان‌های شگفت‌انگیز باز شده.<br>آماده‌ای ماجراجویی را شروع کنی؟</p>
-<button class="primary" style="width:100%;font-size:23px;padding:18px;margin-top:12px" onclick="go('map')">ورود به جهان <span aria-hidden="true">🌍</span></button>
-<button style="margin-top:12px" onclick="go('setup')">✎ تغییر قهرمان</button>
-</div></section>
+<section id="setup" class="screen adventure-entry">
+<div class="scene-sky"><span class="scene-sun">☀</span><span class="scene-cloud cloud-a">☁</span><span class="scene-cloud cloud-b">☁</span><div class="scene-mountains"></div><div class="scene-hills"></div><div class="scene-castle"><i></i><i></i><i></i><b>🏰</b></div><div class="scene-tree tree-a">🌳</div><div class="scene-tree tree-b">🌲</div><div class="scene-path"></div><div class="scene-hero" id="setupHero">🧒🏻</div><div class="scene-sign">ماجراجویی بزرگ از اینجا شروع می‌شود!</div></div>
+<div class="entry-panel"><div class="pixel-kicker">✦ شهر یادگیری ✦</div><h1>قهرمان دنیای خودت شو!</h1><p>نامت را انتخاب کن تا دروازه‌ی سرزمین‌های یادگیری به رویت باز شود.</p><label for="playerName"><b>نام قهرمان</b></label><input id="playerName" class="name-input" maxlength="18" placeholder="اسم خودت را بنویس..." autocomplete="nickname"><b>همراه ماجراجویی‌ات را انتخاب کن</b><div class="avatar-picks" id="avatarPicks"><button type="button" class="selected" onclick="chooseAvatar('🧒🏻',this)">🧒🏻</button><button type="button" onclick="chooseAvatar('👧🏻',this)">👧🏻</button><button type="button" onclick="chooseAvatar('🧑🏻‍🚀',this)">🧑🏻‍🚀</button><button type="button" onclick="chooseAvatar('🧙🏻',this)">🧙🏻</button><button type="button" onclick="chooseAvatar('🦸🏻',this)">🦸🏻</button></div><button class="primary entry-start" onclick="createHero()">ساخت قهرمان و شروع ماجرا <span>➜</span></button><small>پیشرفت بازی روی همین دستگاه ذخیره می‌شود.</small></div>
+</section>
+<section id="portal" class="screen adventure-entry portal-scene">
+<div class="scene-sky"><span class="scene-sun">☀</span><span class="scene-cloud cloud-a">☁</span><span class="scene-cloud cloud-b">☁</span><div class="scene-mountains"></div><div class="scene-hills"></div><div class="scene-castle"><i></i><i></i><i></i><b>🏰</b></div><div class="scene-tree tree-a">🌳</div><div class="scene-tree tree-b">🌲</div><div class="scene-path"></div><div class="scene-hero portal-hero" id="portalAvatar">🧒🏻</div><div class="scene-gate"><span>✦</span><b>دروازه‌ی جهان‌ها</b><span>✦</span></div><div class="scene-sign">سرزمین‌های تازه منتظر تو هستند!</div></div>
+<div class="entry-panel portal-panel"><div class="pixel-kicker">✦ ماجراجویی آغاز می‌شود ✦</div><div class="portal-emblem" id="portalAvatarBadge">🧒🏻</div><h1>سلام <span id="portalName">قهرمان</span>!</h1><p>نقشه‌ی جهان‌های یادگیری آماده است.<br>با قدم‌های کوچک، سرزمین‌های تازه را کشف کن.</p><button class="primary entry-start" onclick="go('map')">ورود به جهان <span>🌍</span></button><button class="change-hero" onclick="go('setup')">تغییر نام یا قهرمان</button></div>
+</section>
 <section id="map" class="screen">
 <div class="bar"><div><b id="mapGreeting">نقشه ماجراجویی</b><div class="small">از نخستین شهر شروع کن؛ راه‌های بعدی کم‌کم باز می‌شوند.</div></div><button class="back" onclick="go('portal')">خانه</button></div>
 <div class="map-board">
@@ -127,9 +168,9 @@ body:has(#setup.on) main,body:has(#portal.on) main{max-width:none;padding:0}
 let stars=Number(localStorage.getItem('shahrStars')||0);
 let heroName=localStorage.getItem('shahrHeroName')||'';
 let heroAvatar=localStorage.getItem('shahrHeroAvatar')||'🧒🏻';
-function chooseAvatar(emoji,btn){heroAvatar=emoji;document.querySelectorAll('#avatarPicks button').forEach(x=>x.classList.remove('selected'));btn.classList.add('selected')}
+function chooseAvatar(emoji,btn){heroAvatar=emoji;document.querySelectorAll('#avatarPicks button').forEach(x=>x.classList.remove('selected'));btn.classList.add('selected');const h=document.getElementById('setupHero');if(h)h.textContent=emoji}
 function createHero(){const n=document.getElementById('playerName').value.trim();if(!n){document.getElementById('playerName').focus();return}heroName=n;localStorage.setItem('shahrHeroName',heroName);localStorage.setItem('shahrHeroAvatar',heroAvatar);showPortal()}
-function showPortal(){document.getElementById('portalName').textContent=heroName||'قهرمان';document.getElementById('portalAvatar').textContent=heroAvatar;document.getElementById('mapGreeting').textContent='نقشه '+(heroName||'قهرمان');document.getElementById('player').textContent=heroAvatar;renderMap();go('portal')}
+function showPortal(){document.getElementById('portalName').textContent=heroName||'قهرمان';document.getElementById('portalAvatar').textContent=heroAvatar;document.getElementById('portalAvatarBadge').textContent=heroAvatar;document.getElementById('mapGreeting').textContent='نقشه '+(heroName||'قهرمان');document.getElementById('player').textContent=heroAvatar;renderMap();go('portal')}
 function renderMap(){const root=document.getElementById('mapRoad');if(!root)return;root.innerHTML='';for(let i=1;i<=100;i++){const b=document.createElement('button');b.className='map-stop '+(i===1?'current':'locked');b.innerHTML='<span>'+(i===1?'🏡':i%10===0?'🏰':'🔒')+'</span>'+(i===1?'شهر اول':('مرحله '+i));b.disabled=i!==1;b.onclick=()=>go('school');root.appendChild(b)}}
 
 let voiceOn=localStorage.getItem('shahrVoice')!=='off';
