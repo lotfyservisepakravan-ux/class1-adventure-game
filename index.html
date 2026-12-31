@@ -68,13 +68,13 @@ let bx=w*.69,by=h*.43;rect(bx,by+35,130,100,'#d88c62');rect(bx-12,by+24,154,20,'
 // little flags
 rect(bx+20,by-26,4,30,'#62475b');rect(bx+24,by-26,25,12,'#fa7183');
 // pixel adventurer
-let hx=isIntro?w*.35:w*.48,hy=isIntro?h*.59:h*.63,hop=Math.sin(t*4)*2;hy+=hop;rect(hx+7,hy,22,20,'#d99b70');rect(hx+4,hy-5,28,9,'#503b50');rect(hx+5,hy+18,27,28,'#4774c7');rect(hx+1,hy+22,7,20,'#d99b70');rect(hx+29,hy+22,7,20,'#d99b70');rect(hx+7,hy+44,8,14,'#51415a');rect(hx+23,hy+44,8,14,'#51415a');rect(hx+21,hy+8,4,4,'#382c3b');
+let hx=isIntro?w*.35:w*pos.x/100,hy=isIntro?h*.59:h*pos.y/100,hop=Math.sin(t*4)*2;hy+=hop;rect(hx+7,hy,22,20,'#d99b70');rect(hx+4,hy-5,28,9,'#503b50');rect(hx+5,hy+18,27,28,'#4774c7');rect(hx+1,hy+22,7,20,'#d99b70');rect(hx+29,hy+22,7,20,'#d99b70');rect(hx+7,hy+44,8,14,'#51415a');rect(hx+23,hy+44,8,14,'#51415a');rect(hx+21,hy+8,4,4,'#382c3b');
 // tiny floating guide
 rect(hx+52,hy-9,15,15,'#fff0b1');rect(hx+47,hy-3,7,18,'#fff0b1');rect(hx+65,hy-3,7,18,'#fff0b1');rect(hx+55,hy-5,3,3,'#4c5c80');rect(hx+62,hy-5,3,3,'#4c5c80');
 if(isIntro){c.font='bold 19px Tahoma';c.fillStyle='#fff5d8';c.textAlign='center';c.shadowColor='#30425e';c.shadowBlur=5;c.fillText('سرزمین دانایی',w*.5,h*.92);c.shadowBlur=0}
 requestAnimationFrame(draw)}draw()}
-scene($('intro'),true);scene($('land'),false);
-let pos={x:48,y:64};function move(dx,dy){pos.x=Math.max(8,Math.min(90,pos.x+dx));pos.y=Math.max(10,Math.min(88,pos.y+dy));$('hintMap').textContent='در مسیر کشف شهرها حرکت کن؛ برای ورود روی نشان هر شهر بزن.'}
+let pos={x:48,y:64};scene($('intro'),true);scene($('land'),false);
+function move(dx,dy){pos.x=Math.max(8,Math.min(90,pos.x+dx));pos.y=Math.max(10,Math.min(88,pos.y+dy));$('hintMap').textContent='در مسیر کشف شهرها حرکت کن؛ برای ورود روی نشان هر شهر بزن.'}
 $('left').onclick=()=>move(-3,0);$('right').onclick=()=>move(3,0);$('up').onclick=()=>move(0,-3);$('down').onclick=()=>move(0,3);
 document.addEventListener('keydown',e=>{if(!$('map').classList.contains('on'))return;let k=e.key;if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(k)){e.preventDefault();move(k==='ArrowLeft'?-3:k==='ArrowRight'?3:0,k==='ArrowUp'?-3:k==='ArrowDown'?3:0)}});
 if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
